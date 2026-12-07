@@ -54,4 +54,4 @@ El RPA compara el texto del campo **Estación** con todas las estaciones del mae
 - Si hay una palabra que identifica siempre a esa estación, añadirla como regla fija en el script (`$reglasExcepcion`). Los cambios se hacen **solo dentro del script PowerShell**, añadiendo líneas sin modificar ni borrar las reglas que ya existen.
 - Para volver a procesar un documento, vaciar su campo **Estación definitiva**: el RPA solo procesa los que están vacíos.
 
-ActualizarITV.ps1
+[ActualizarITV.ps1](https://github.com/Arquetix-Consulting/Alquiber/blob/0921a57f43672550d824204578c08ce47c2ef786/ActualizarITV.ps1)

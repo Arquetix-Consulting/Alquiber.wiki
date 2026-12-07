@@ -1,6 +1,6 @@
 <html>
 <body>
-<!--StartFragment--><html><head></head><body><h1>Asignación automática de estación ITV definitiva</h1>
+<!--StartFragment--><html><head></head><body>&lt;/html&gt;# Asignación automática de estación ITV definitiva
 <blockquote>
 <p><strong>Tipo:</strong> Flujo de escritorio de Power Automate Desktop (PAD) con script PowerShell embebido<br>
 <strong>Cliente / entorno:</strong> Alquiber – <code>https://alquiber.crm4.dynamics.com</code><br>
@@ -10,16 +10,16 @@
 <hr>
 <h2>Índice</h2>
 <ol>
-<li><a href="https://claude.ai/chat/b18fcd2f-7c23-4267-84b1-7d9452544ad5#1-resumen">Resumen</a></li>
-<li><a href="https://claude.ai/chat/b18fcd2f-7c23-4267-84b1-7d9452544ad5#2-diagrama-del-flujo">Diagrama del flujo</a></li>
-<li><a href="https://claude.ai/chat/b18fcd2f-7c23-4267-84b1-7d9452544ad5#3-entidades-y-campos-de-dataverse">Entidades y campos de Dataverse</a></li>
-<li><a href="https://claude.ai/chat/b18fcd2f-7c23-4267-84b1-7d9452544ad5#4-conexiones-utilizadas">Conexiones utilizadas</a></li>
-<li><a href="https://claude.ai/chat/b18fcd2f-7c23-4267-84b1-7d9452544ad5#5-paso-a-paso-del-flujo-pad">Paso a paso del flujo PAD</a></li>
-<li><a href="https://claude.ai/chat/b18fcd2f-7c23-4267-84b1-7d9452544ad5#6-algoritmo-de-b%C3%BAsqueda-script-powershell">Algoritmo de búsqueda (script PowerShell)</a></li>
-<li><a href="https://claude.ai/chat/b18fcd2f-7c23-4267-84b1-7d9452544ad5#7-salida-del-script">Salida del script</a></li>
-<li><a href="https://claude.ai/chat/b18fcd2f-7c23-4267-84b1-7d9452544ad5#8-mantenimiento-habitual">Mantenimiento habitual</a></li>
-<li><a href="https://claude.ai/chat/b18fcd2f-7c23-4267-84b1-7d9452544ad5#9-pruebas">Pruebas</a></li>
-<li><a href="https://claude.ai/chat/b18fcd2f-7c23-4267-84b1-7d9452544ad5#10-puntos-de-atenci%C3%B3n-y-mejoras-propuestas">Puntos de atención y mejoras propuestas</a></li>
+<li><a href="https://claude.ai/chat/3c40ac2a-c29d-495d-8e19-6e4a716ce077#1-resumen">Resumen</a></li>
+<li><a href="https://claude.ai/chat/3c40ac2a-c29d-495d-8e19-6e4a716ce077#2-diagrama-del-flujo">Diagrama del flujo</a></li>
+<li><a href="https://claude.ai/chat/3c40ac2a-c29d-495d-8e19-6e4a716ce077#3-entidades-y-campos-de-dataverse">Entidades y campos de Dataverse</a></li>
+<li><a href="https://claude.ai/chat/3c40ac2a-c29d-495d-8e19-6e4a716ce077#4-conexiones-utilizadas">Conexiones utilizadas</a></li>
+<li><a href="https://claude.ai/chat/3c40ac2a-c29d-495d-8e19-6e4a716ce077#5-paso-a-paso-del-flujo-pad">Paso a paso del flujo PAD</a></li>
+<li><a href="https://claude.ai/chat/3c40ac2a-c29d-495d-8e19-6e4a716ce077#6-algoritmo-de-b%C3%BAsqueda-script-powershell">Algoritmo de búsqueda (script PowerShell)</a></li>
+<li><a href="https://claude.ai/chat/3c40ac2a-c29d-495d-8e19-6e4a716ce077#7-salida-del-script">Salida del script</a></li>
+<li><a href="https://claude.ai/chat/3c40ac2a-c29d-495d-8e19-6e4a716ce077#8-mantenimiento-habitual">Mantenimiento habitual</a></li>
+<li><a href="https://claude.ai/chat/3c40ac2a-c29d-495d-8e19-6e4a716ce077#9-pruebas">Pruebas</a></li>
+<li><a href="https://claude.ai/chat/3c40ac2a-c29d-495d-8e19-6e4a716ce077#10-puntos-de-atenci%C3%B3n-y-mejoras-propuestas">Puntos de atención y mejoras propuestas</a></li>
 </ol>
 <hr>
 <h2>1. Resumen</h2>
@@ -75,27 +75,27 @@ arqt_tipoinspeccion | Se lee pero no se usa
 
 </body></html><!--EndFragment-->
 </body>
-</html># Asignación automática de estación ITV definitiva
+</html></html># Asignación automática de estación ITV definitiva
 
-> **Tipo:** Flujo de escritorio de Power Automate Desktop (PAD) con script PowerShell embebido
-> **Cliente / entorno:** Alquiber – `https://alquiber.crm4.dynamics.com`
-> **Ámbito:** solo documentos de tipo **Informe ITV** (`arqt_tipodedocumento = 478120001`). El resto de tipos de documento no se procesan.
+> **Tipo:** Flujo de escritorio de Power Automate Desktop (PAD) con script PowerShell embebido  
+> **Cliente / entorno:** Alquiber – `https://alquiber.crm4.dynamics.com`  
+> **Ámbito:** solo documentos de tipo **Informe ITV** (`arqt_tipodedocumento = 478120001`). El resto de tipos de documento no se procesan.  
 > **Objetivo:** rellenar el campo **Estación definitiva** de los documentos de tipo **Informe ITV** a partir del texto libre de la estación, buscando la estación correcta en el maestro de **Estaciones ITV**.
 
 ---
 
 ## Índice
 
-1. [[Resumen](https://claude.ai/chat/b18fcd2f-7c23-4267-84b1-7d9452544ad5#1-resumen)](#1-resumen)
-2. [[Diagrama del flujo](https://claude.ai/chat/b18fcd2f-7c23-4267-84b1-7d9452544ad5#2-diagrama-del-flujo)](#2-diagrama-del-flujo)
-3. [[Entidades y campos de Dataverse](https://claude.ai/chat/b18fcd2f-7c23-4267-84b1-7d9452544ad5#3-entidades-y-campos-de-dataverse)](#3-entidades-y-campos-de-dataverse)
-4. [[Conexiones utilizadas](https://claude.ai/chat/b18fcd2f-7c23-4267-84b1-7d9452544ad5#4-conexiones-utilizadas)](#4-conexiones-utilizadas)
-5. [[Paso a paso del flujo PAD](https://claude.ai/chat/b18fcd2f-7c23-4267-84b1-7d9452544ad5#5-paso-a-paso-del-flujo-pad)](#5-paso-a-paso-del-flujo-pad)
-6. [[Algoritmo de búsqueda (script PowerShell)](https://claude.ai/chat/b18fcd2f-7c23-4267-84b1-7d9452544ad5#6-algoritmo-de-b%C3%BAsqueda-script-powershell)](#6-algoritmo-de-búsqueda-script-powershell)
-7. [[Salida del script](https://claude.ai/chat/b18fcd2f-7c23-4267-84b1-7d9452544ad5#7-salida-del-script)](#7-salida-del-script)
-8. [[Mantenimiento habitual](https://claude.ai/chat/b18fcd2f-7c23-4267-84b1-7d9452544ad5#8-mantenimiento-habitual)](#8-mantenimiento-habitual)
-9. [[Pruebas](https://claude.ai/chat/b18fcd2f-7c23-4267-84b1-7d9452544ad5#9-pruebas)](#9-pruebas)
-10. [[Puntos de atención y mejoras propuestas](https://claude.ai/chat/b18fcd2f-7c23-4267-84b1-7d9452544ad5#10-puntos-de-atenci%C3%B3n-y-mejoras-propuestas)](#10-puntos-de-atención-y-mejoras-propuestas)
+1. [[Resumen](https://claude.ai/chat/3c40ac2a-c29d-495d-8e19-6e4a716ce077#1-resumen)](#1-resumen)
+2. [[Diagrama del flujo](https://claude.ai/chat/3c40ac2a-c29d-495d-8e19-6e4a716ce077#2-diagrama-del-flujo)](#2-diagrama-del-flujo)
+3. [[Entidades y campos de Dataverse](https://claude.ai/chat/3c40ac2a-c29d-495d-8e19-6e4a716ce077#3-entidades-y-campos-de-dataverse)](#3-entidades-y-campos-de-dataverse)
+4. [[Conexiones utilizadas](https://claude.ai/chat/3c40ac2a-c29d-495d-8e19-6e4a716ce077#4-conexiones-utilizadas)](#4-conexiones-utilizadas)
+5. [[Paso a paso del flujo PAD](https://claude.ai/chat/3c40ac2a-c29d-495d-8e19-6e4a716ce077#5-paso-a-paso-del-flujo-pad)](#5-paso-a-paso-del-flujo-pad)
+6. [[Algoritmo de búsqueda (script PowerShell)](https://claude.ai/chat/3c40ac2a-c29d-495d-8e19-6e4a716ce077#6-algoritmo-de-b%C3%BAsqueda-script-powershell)](#6-algoritmo-de-búsqueda-script-powershell)
+7. [[Salida del script](https://claude.ai/chat/3c40ac2a-c29d-495d-8e19-6e4a716ce077#7-salida-del-script)](#7-salida-del-script)
+8. [[Mantenimiento habitual](https://claude.ai/chat/3c40ac2a-c29d-495d-8e19-6e4a716ce077#8-mantenimiento-habitual)](#8-mantenimiento-habitual)
+9. [[Pruebas](https://claude.ai/chat/3c40ac2a-c29d-495d-8e19-6e4a716ce077#9-pruebas)](#9-pruebas)
+10. [[Puntos de atención y mejoras propuestas](https://claude.ai/chat/3c40ac2a-c29d-495d-8e19-6e4a716ce077#10-puntos-de-atenci%C3%B3n-y-mejoras-propuestas)](#10-puntos-de-atención-y-mejoras-propuestas)
 
 ---
 
@@ -314,7 +314,7 @@ Si la ganadora no pasa la validación, se recorre el resto de candidatas por ord
 ## 7. Salida del script
 
 1. El resultado se vuelve a buscar en el maestro para devolver el **nombre exacto** (mayúsculas y tildes originales) y su GUID.
-2. Se escribe un JSON con solo caracteres ASCII (los acentos se escapan como `Í`, etc.) para que PAD no los corrompa:
+2. Se escribe un JSON con solo caracteres ASCII (los acentos se escapan como `\u00cd`, etc.) para que PAD no los corrompa:
 
 ```json
 {"estacion":"APPLUS ITEUVE EUSKADI, S.A. (SOPELA)","id":"xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"}

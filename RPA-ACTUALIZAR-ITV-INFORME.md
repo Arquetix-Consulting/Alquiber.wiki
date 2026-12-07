@@ -46,10 +46,10 @@
 </code></pre>
 <p>Detalle del script:</p>
 <pre><code class="language-mermaid">flowchart TD
-    S0[0. Expandir abreviaturas] --&gt; S1{1. ¿Coincide alguna&lt;br/&gt;regla de excepción?}
+    S0[Paso 0: Expandir abreviaturas] --&gt; S1{Paso 1: ¿Coincide alguna&lt;br/&gt;regla de excepción?}
     S1 -- Sí --&gt; OUT[Resultado fijo]
-    S1 -- No --&gt; S2[2. Puntuación TF-IDF + bonus&lt;br/&gt;sobre todo el maestro]
-    S2 --&gt; S3{3. ¿La ganadora pasa&lt;br/&gt;la validación ITV + grupo?}
+    S1 -- No --&gt; S2[Paso 2: Puntuación TF-IDF + bonus&lt;br/&gt;sobre todo el maestro]
+    S2 --&gt; S3{Paso 3: ¿La ganadora pasa&lt;br/&gt;la validación ITV + grupo?}
     S3 -- Sí --&gt; OUT2[Estación ganadora]
     S3 -- No --&gt; S4{¿Hay otra candidata válida&lt;br/&gt;sin empate?}
     S4 -- Sí --&gt; OUT3[Siguiente válida]
@@ -130,10 +130,10 @@ Detalle del script:
 
 ```mermaid
 flowchart TD
-    S0[0. Expandir abreviaturas] --> S1{1. ¿Coincide alguna<br/>regla de excepción?}
+    S0[Paso 0: Expandir abreviaturas] --> S1{Paso 1: ¿Coincide alguna<br/>regla de excepción?}
     S1 -- Sí --> OUT[Resultado fijo]
-    S1 -- No --> S2[2. Puntuación TF-IDF + bonus<br/>sobre todo el maestro]
-    S2 --> S3{3. ¿La ganadora pasa<br/>la validación ITV + grupo?}
+    S1 -- No --> S2[Paso 2: Puntuación TF-IDF + bonus<br/>sobre todo el maestro]
+    S2 --> S3{Paso 3: ¿La ganadora pasa<br/>la validación ITV + grupo?}
     S3 -- Sí --> OUT2[Estación ganadora]
     S3 -- No --> S4{¿Hay otra candidata válida<br/>sin empate?}
     S4 -- Sí --> OUT3[Siguiente válida]

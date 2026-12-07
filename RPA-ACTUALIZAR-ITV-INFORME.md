@@ -1,5 +1,17 @@
 # RPA Actualizar ITV Informe
 
+## Dónde ver el resultado
+
+Una vez terminado el proceso de carga de documentos, las ITV actualizadas se pueden consultar en la aplicación **Automatizacion Alquiber Facturas ITV** (Power Apps), en el menú **ITV → ITV-Albaranes**, vista **ITV- Albaranes**.
+
+En las columnas marcadas en la imagen se ve:
+- **Estación**: el texto original de la estación, tal como llegó en el documento.
+- **Estacion Definitiva**: la estación del maestro que ha asignado el RPA (o `SIN_COINCIDENCIA` si no encontró una con seguridad).
+
+ARRASTRA AQUÍ LA IMAGEN Vista ITV Albaranes.png
+
+---
+
 ## Qué hace
 
 Este RPA (flujo de Power Automate Desktop) rellena automáticamente el campo **Estación definitiva** de los documentos de tipo **Informe ITV** en Dataverse (Alquiber).
@@ -10,9 +22,9 @@ Al terminar, envía un correo avisando de que el proceso ha finalizado.
 
 ## Diagrama del flujo
 
+<img width="400" alt="Flujo RPA ITV" src="https://github.com/user-attachments/assets/78f7293b-b204-42e8-ae47-fa912cb6ddc7" />
 
 > ⚠️ **Importante:** el único paso que se puede modificar es el **Script PowerShell** (búsqueda de la estación), marcado en verde en el diagrama. El resto del flujo (lectura de documentos, carga del maestro, guardado y correo) **no se debe alterar**.
-
 
 ## Cómo decide la estación
 
@@ -26,4 +38,7 @@ Al terminar, envía un correo avisando de que el proceso ha finalizado.
 - Revisar que la estación exista en el maestro con nombre, ciudad, provincia y grupo correctos (es la causa más común).
 - Si hay una palabra que identifica siempre a esa estación, añadirla como regla fija en el script (`$reglasExcepcion`). Los cambios se hacen **solo dentro del script PowerShell**, añadiendo líneas sin modificar ni borrar las reglas que ya existen.
 - Para volver a procesar un documento, vaciar su campo **Estación definitiva**: el RPA solo procesa los que están vacíos.
-<img width="762" height="2380" alt="Flujo RPA ITV" src="https://github.com/user-attachments/assets/78f7293b-b204-42e8-ae47-fa912cb6ddc7" />
+
+## Script PowerShell
+
+[Ver / descargar el script ActualizarITV.ps1](PEGA_AQUÍ_LA_URL_DEL_SCRIPT)

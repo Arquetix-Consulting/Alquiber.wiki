@@ -7,7 +7,7 @@ Una vez terminado el proceso de carga de documentos, las ITV actualizadas se pue
 En las columnas marcadas en la imagen se ve:
 - **Estación**: el texto original de la estación, tal como llegó en el documento.
 - **Estacion Definitiva**: la estación del maestro que ha asignado el RPA (o `SIN_COINCIDENCIA` si no encontró una con seguridad).
-<img width="1649" height="909" alt="Vista ITV Albaranes" src="https://github.com/user-attachments/assets/84714abe-f71e-46a9-80f1-0b6fa066916d" />
+<img width="1649" alt="Vista ITV Albaranes" src="https://github.com/user-attachments/assets/84714abe-f71e-46a9-80f1-0b6fa066916d" />
 
 
 

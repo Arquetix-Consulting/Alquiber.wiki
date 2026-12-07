@@ -32,33 +32,21 @@
 </ol>
 <hr>
 <h2>2. Diagrama del flujo</h2>
-<pre><code class="language-mermaid">flowchart TD
-    A[Inicio] --&gt; B[Listar Informes ITV pendientes&lt;br/&gt;arqt_gestiondedocumentoses]
-    B --&gt; C{¿Quedan registros?}
-    C -- Sí --&gt; D[Leer GUID y texto de estación]
-    D --&gt; E[Listar maestro de estaciones ITV&lt;br/&gt;arqt_estacionesitvs]
-    E --&gt; F[Script PowerShell:&lt;br/&gt;buscar mejor coincidencia]
-    F --&gt; G[Convertir JSON de salida]
-    G --&gt; H[Actualizar arqt_estaciondefinitiva]
-    H --&gt; C
-    C -- No --&gt; I[Enviar correo de fin de proceso]
-    I --&gt; J[Fin]
-</code></pre>
+<blockquote>
+<blockquote>
+<blockquote>
+<p>AQUÍ VA LA IMAGEN: Diagrama del flujo.png &lt;&lt;&lt;</p>
+</blockquote>
+</blockquote>
+</blockquote>
 <p>Detalle del script:</p>
-<pre><code class="language-mermaid">flowchart TD
-    S0[Paso 0: Expandir abreviaturas] --&gt; S1{Paso 1: ¿Coincide alguna&lt;br/&gt;regla de excepción?}
-    S1 -- Sí --&gt; OUT[Resultado fijo]
-    S1 -- No --&gt; S2[Paso 2: Puntuación TF-IDF + bonus&lt;br/&gt;sobre todo el maestro]
-    S2 --&gt; S3{Paso 3: ¿La ganadora pasa&lt;br/&gt;la validación ITV + grupo?}
-    S3 -- Sí --&gt; OUT2[Estación ganadora]
-    S3 -- No --&gt; S4{¿Hay otra candidata válida&lt;br/&gt;sin empate?}
-    S4 -- Sí --&gt; OUT3[Siguiente válida]
-    S4 -- No --&gt; SIN[SIN_COINCIDENCIA]
-    OUT --&gt; FIN[Normalizar al nombre exacto del maestro&lt;br/&gt;y devolver JSON]
-    OUT2 --&gt; FIN
-    OUT3 --&gt; FIN
-    SIN --&gt; FIN
-</code></pre>
+<blockquote>
+<blockquote>
+<blockquote>
+<p>AQUÍ VA LA IMAGEN: Detalle del script.png &lt;&lt;&lt;</p>
+</blockquote>
+</blockquote>
+</blockquote>
 <hr>
 <h2>3. Entidades y campos de Dataverse</h2>
 <h3><code>arqt_gestiondedocumentoses</code> (Gestión de documentos)</h3>
@@ -112,37 +100,11 @@ En los documentos de tipo **Informe ITV** la estación llega como **texto libre*
 
 ## 2. Diagrama del flujo
 
-```mermaid
-flowchart TD
-    A[Inicio] --> B[Listar Informes ITV pendientes<br/>arqt_gestiondedocumentoses]
-    B --> C{¿Quedan registros?}
-    C -- Sí --> D[Leer GUID y texto de estación]
-    D --> E[Listar maestro de estaciones ITV<br/>arqt_estacionesitvs]
-    E --> F[Script PowerShell:<br/>buscar mejor coincidencia]
-    F --> G[Convertir JSON de salida]
-    G --> H[Actualizar arqt_estaciondefinitiva]
-    H --> C
-    C -- No --> I[Enviar correo de fin de proceso]
-    I --> J[Fin]
-```
+>>> AQUÍ VA LA IMAGEN: Diagrama del flujo.png <<<
 
 Detalle del script:
 
-```mermaid
-flowchart TD
-    S0[Paso 0: Expandir abreviaturas] --> S1{Paso 1: ¿Coincide alguna<br/>regla de excepción?}
-    S1 -- Sí --> OUT[Resultado fijo]
-    S1 -- No --> S2[Paso 2: Puntuación TF-IDF + bonus<br/>sobre todo el maestro]
-    S2 --> S3{Paso 3: ¿La ganadora pasa<br/>la validación ITV + grupo?}
-    S3 -- Sí --> OUT2[Estación ganadora]
-    S3 -- No --> S4{¿Hay otra candidata válida<br/>sin empate?}
-    S4 -- Sí --> OUT3[Siguiente válida]
-    S4 -- No --> SIN[SIN_COINCIDENCIA]
-    OUT --> FIN[Normalizar al nombre exacto del maestro<br/>y devolver JSON]
-    OUT2 --> FIN
-    OUT3 --> FIN
-    SIN --> FIN
-```
+>>> AQUÍ VA LA IMAGEN: Detalle del script.png <<<
 
 ---
 

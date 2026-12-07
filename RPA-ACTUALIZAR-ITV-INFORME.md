@@ -57,6 +57,7 @@ El RPA compara el texto del campo **Estación** con todas las estaciones del mae
 
 ## Script PowerShell
 
+~~~powershell
 $respuesta = @'
 %estaciones%
 '@
@@ -388,3 +389,4 @@ function Json([string]$s) {
     return [regex]::Replace($s, '[^\x20-\x7E]', { param($m) '\u{0:x4}' -f [int][char]$m.Value })
 }
 [Console]::Out.Write('{"estacion":"' + (Json $resultado) + '","id":"' + (Json $idRes) + '"}')
+~~~

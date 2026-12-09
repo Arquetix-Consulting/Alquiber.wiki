@@ -54,4 +54,4 @@ Este error significa que la página no terminó de cargar mientras el robot proc
 
 5. Al terminar, comprobar en la vista que los documentos han pasado a **Completado**. Si vuelven a quedar **Con Error**, revisar el mensaje de la columna **Información**.
 
-> ℹ️ El flujo está **programado** (*Scheduled*), así que los documentos en *Pendiente* también se procesarán en su siguiente ejecución automática. Ejecutarlo a mano solo sirve para no tener que esperar.
+> ℹ️ El flujo está **programado** (*Scheduled*), así que los documentos en *Pendiente* también se procesarán en su siguiente ejecución automática. Ejecutarlo a mano solo sirve para no tener que esperar. Se puede encontrar COC con error pero es porque los vehículos aun no están matriculados, el usuario los cambia solo a pendiente.

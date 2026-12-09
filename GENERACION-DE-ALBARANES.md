@@ -43,7 +43,7 @@ Un Informe ITV solo genera albarán si cumple **todo** esto:
 ---
 
 ## 3. La pantalla: ITV - Albaranes
-<img width="1644" height="898" alt="albaranes-vista-itv-albaranes" src="https://github.com/user-attachments/assets/6aa8d2ad-29af-46df-90fb-b03da21f8c3a" />
+<img width="1644" alt="albaranes-vista-itv-albaranes" src="https://github.com/user-attachments/assets/6aa8d2ad-29af-46df-90fb-b03da21f8c3a" />
 
 
 

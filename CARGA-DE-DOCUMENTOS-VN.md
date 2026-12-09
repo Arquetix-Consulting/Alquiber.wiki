@@ -1,4 +1,9 @@
 
+<img width="1433" height="310" alt="error-control-pagina" src="https://github.com/user-attachments/assets/c83c2dfb-0cd1-49dc-b7ed-b34d080f7b2f" />
+<img width="1295" height="69" alt="flujo-procesar-pendientes" src="https://github.com/user-attachments/assets/6e9017fd-33c1-491a-9728-c695741d396f" />
+<img width="477" height="565" alt="tipos-documento" src="https://github.com/user-attachments/assets/1b323e36-aae0-4899-bb59-11739967dae0" />
+<img width="1676" height="911" alt="vista-gestion-documentos" src="https://github.com/user-attachments/assets/5f02765c-878f-4324-8770-a1b4871c4768" />
+
 [gestion-documentos.zip](https://github.com/user-attachments/files/36092283/gestion-documentos.zip)
 # Gestión de documentos – Alquiber
 

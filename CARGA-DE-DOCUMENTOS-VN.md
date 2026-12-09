@@ -1,9 +1,41 @@
+# Gestión de documentos – Alquiber
+
+> **App:** Power Apps – *Gestión de documentos*
+>
+> **Acceso:** [Gestión de documentos activo](https://alquiber.crm4.dynamics.com/main.aspx?appid=da07249e-e370-f111-ab0e-002248997729&pagetype=entitylist&etn=arqt_gestiondedocumentos&viewid=cad9b2f9-77fa-479a-8686-4ca5177e81fa&viewType=1039)
+>
+> **Carga inicial:** SharePoint – [Automatizacion Alquiber › Documents](https://congroupiberiacsp.sharepoint.com/sites/AutomatizacionAlquiber/Documentos%20compartidos/Forms/AllItems.aspx)
+>
+> **Análisis de documentos:** Azure Document Intelligence – recurso `Alquiber-Automatizaciones`
+>
+> **Flujo de proceso:** `PROCESAR DOCUMENTOS PENDIENTES VN -MASIVO`
+
+---
+
+## Recorrido de un documento
+
+```mermaid
+flowchart LR
+    A["✂️ Separación previa<br/>por tipo y páginas"] --> B["📁 SharePoint<br/>carpeta según el tipo"]
+    B --> C["🔍 Document Intelligence<br/>Power Automate por tipo"]
+    C --> D["📋 Gestión de documentos<br/>Estado: Pendiente"]
+    D --> E["🤖 RPA<br/>PROCESAR DOCUMENTOS PENDIENTES VN"]
+    E --> F["✅ Completado / ❌ Con Error"]
+```
+
+---
+
 ## 1. Carga inicial de documentos en SharePoint
 
-<!-- Sustituir por la captura de la biblioteca de SharePoint -->
-<img width="1539" alt="image" src="https://github.com/user-attachments/assets/ea581964-2286-4be8-8be3-ec11bae2620a" />
+### 1.1 Separación previa de archivos
 
-Antes de procesarse, los documentos **VN** se **cargan en SharePoint**, en el sitio **Automatizacion Alquiber**, biblioteca **Documents** ([abrir](https://congroupiberiacsp.sharepoint.com/sites/AutomatizacionAlquiber/Documentos%20compartidos/Forms/AllItems.aspx)).
+Antes de subirlos, los archivos pasan por una **separación previa**: se dividen según el **tipo de documento** y las **páginas** que le corresponden a cada uno. Así, cada archivo resultante contiene un solo tipo de documento.
+
+### 1.2 Carpetas en SharePoint
+
+<img width="1539" alt="sharepoint-documentos" src="https://github.com/user-attachments/assets/ea581964-2286-4be8-8be3-ec11bae2620a" />
+
+Los documentos **VN** se **cargan en SharePoint**, en el sitio **Automatizacion Alquiber**, biblioteca **Documents** ([abrir](https://congroupiberiacsp.sharepoint.com/sites/AutomatizacionAlquiber/Documentos%20compartidos/Forms/AllItems.aspx)).
 
 Cada documento se guarda en una **carpeta según su tipo de archivo**:
 
@@ -24,24 +56,29 @@ Cada documento se guarda en una **carpeta según su tipo de archivo**:
 
 ---
 
+## 2. Análisis con Document Intelligence
 
-# Gestión de documentos – Alquiber
+<img width="100%" alt="document-intelligence-proyectos" src="URL-DE-LA-IMAGEN" />
 
-> **App:** Power Apps – *Gestión de documentos*
->
-> **Acceso:** [Gestión de documentos activo](https://alquiber.crm4.dynamics.com/main.aspx?appid=da07249e-e370-f111-ab0e-002248997729&pagetype=entitylist&etn=arqt_gestiondedocumentos&viewid=cad9b2f9-77fa-479a-8686-4ca5177e81fa&viewType=1039)
->
-> **Flujo de proceso:** `PROCESAR DOCUMENTOS PENDIENTES VN -MASIVO`
+Los documentos se leen con **Azure Document Intelligence** (recurso `Alquiber-Automatizaciones`). Hay un **proyecto (modelo) por cada tipo de documento**, y cada uno tiene su **flujo de Power Automate asociado**, que envía el documento al modelo y guarda los datos extraídos.
+
+| Proyecto Document Intelligence | Tipo de documento | Flujo de Power Automate |
+|---|---|---|
+| `LectorFacturasITV_Alquiber` | Facturas ITV | |
+| `LectorFichaTecnicaVO` | Ficha técnica VO | |
+| `LectorPermisoCirculacion` | Permiso de circulación | |
+| `LectorManualCE` | | |
+| `LectorDielectrico` | Certificado dieléctrico | |
 
 ---
 
-## 1. Vista Gestión de documentos
+## 3. Vista Gestión de documentos
 
 <img width="100%" alt="vista-gestion-documentos" src="https://github.com/user-attachments/assets/a4fcf92d-6db8-46db-9ccb-fffebc95a0de" />
 
 En esta vista se cargan **todos los documentos** de los vehículos. Por cada documento se ve, entre otros datos, la matrícula, el VIN, el tipo de documento, el **Estado de registro** (*Pendiente*, *Completado*, *Con Error*) y la columna **Información**, con el resultado del proceso.
 
-## 2. Tipos de documento
+### Tipos de documento
 
 <img width="477" alt="tipos-documento" src="https://github.com/user-attachments/assets/f5025d79-06da-430b-9fc4-c8c35a93ea8c" />
 
@@ -60,7 +97,7 @@ Se cargan todos los tipos de documento, entre ellos:
 
 ---
 
-## 3. Flujo PROCESAR DOCUMENTOS PENDIENTES VN -MASIVO
+## 4. Flujo PROCESAR DOCUMENTOS PENDIENTES VN -MASIVO
 
 <img width="100%" alt="flujo-procesar-pendientes" src="https://github.com/user-attachments/assets/5705641b-ec29-4a62-8069-28854f9c8ecb" />
 
@@ -93,7 +130,7 @@ flowchart LR
 
 ---
 
-## 4. Documentos con error: cómo reprocesarlos
+## 5. Documentos con error: cómo reprocesarlos
 
 Cuando un documento no se procesa bien, queda con **Estado de registro = Con Error** y el motivo aparece en **Información**. Por ejemplo:
 

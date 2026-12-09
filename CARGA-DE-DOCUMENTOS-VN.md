@@ -57,8 +57,9 @@ Cada documento se guarda en una **carpeta según su tipo de archivo**:
 ---
 
 ## 2. Análisis con Document Intelligence
+<img width="1653"  alt="image" src="https://github.com/user-attachments/assets/40de5de3-d54b-4a50-8899-ba08737a839b" />
 
-<img width="100%" alt="document-intelligence-proyectos" src="URL-DE-LA-IMAGEN" />
+
 
 Los documentos se leen con **Azure Document Intelligence** (recurso `Alquiber-Automatizaciones`). Hay un **proyecto (modelo) por cada tipo de documento**, y cada uno tiene su **flujo de Power Automate asociado**, que envía el documento al modelo y guarda los datos extraídos.
 

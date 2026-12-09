@@ -1,7 +1,7 @@
 ## 1. Carga inicial de documentos en SharePoint
 
 <!-- Sustituir por la captura de la biblioteca de SharePoint -->
-<img width="1539" height="761" alt="image" src="https://github.com/user-attachments/assets/ea581964-2286-4be8-8be3-ec11bae2620a" />
+<img width="1539" alt="image" src="https://github.com/user-attachments/assets/ea581964-2286-4be8-8be3-ec11bae2620a" />
 
 Antes de procesarse, los documentos **VN** se **cargan en SharePoint**, en el sitio **Automatizacion Alquiber**, biblioteca **Documents** ([abrir](https://congroupiberiacsp.sharepoint.com/sites/AutomatizacionAlquiber/Documentos%20compartidos/Forms/AllItems.aspx)).
 

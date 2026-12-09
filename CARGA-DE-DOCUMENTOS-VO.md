@@ -11,7 +11,7 @@ Funciona igual que [Gestión de documentos (VN)](https://github.com/Arquetix-Con
 ---
 
 ## 1. Vista Gestión de documentos VO
-<img width="1679" height="954" alt="vo-vista-gestion-documentos" src="https://github.com/user-attachments/assets/8a438bc6-4bd6-4cd9-86d5-3bf09903d2f7" />
+<img width="1679" alt="vo-vista-gestion-documentos" src="https://github.com/user-attachments/assets/8a438bc6-4bd6-4cd9-86d5-3bf09903d2f7" />
 
 
 

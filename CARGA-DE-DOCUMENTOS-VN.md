@@ -142,3 +142,34 @@ Este error significa que la página no terminó de cargar mientras el robot proc
 3. Cambiar el **Estado de registro** de esos documentos a **Pendiente** y guardar.
 4. Esperar a la siguiente ejecución programada del flujo **PROCESAR DOCUMENTOS PENDIENTES VN -MASIVO**, o ejecutarlo a mano desde Power Automate (botón ▷ *Ejecutar*) para no esperar.
 5. Al terminar, comprobar en la vista que los documentos han pasado a **Completado**. Si vuelven a quedar **Con Error**, revisar el mensaje de la columna **Información**.
+
+## 3. Flujo PROCESAR DOCUMENTOS PENDIENTES VN -MASIVO
+
+<img width="100%" alt="flujo-procesar-pendientes" src="https://github.com/user-attachments/assets/5705641b-ec29-4a62-8069-28854f9c8ecb" />
+
+Es el flujo de nube de Power Automate que procesa los documentos en estado **Pendiente**. No hace el trabajo él mismo: **llama a dos RPA** (flujos de escritorio), uno detrás de otro.
+
+```mermaid
+flowchart LR
+    A["⏰ Programación<br/>L-V · 9, 10, 11, 13 y 15 h"] --> B["🤖 RPA 1<br/>ALQUIBER-AGREGAR-ARCHIVOS-VN-MASIVO<br/><i>Procesar documentos VN</i>"]
+    B -- "Termina bien o con error" --> C["🤖 RPA 2<br/>ACTUALIZAR ESTACIONES ITV EN INFORME"]
+```
+
+### Cuándo se ejecuta
+
+| | |
+|---|---|
+| **Días** | Lunes a viernes |
+| **Horas** | 09:00 · 10:00 · 11:00 · 13:00 · 15:00 |
+| **Zona horaria** | Madrid (*Romance Standard Time*) |
+
+### Qué hace
+
+| Paso | RPA que ejecuta | Qué hace | Modo |
+|:---:|---|---|---|
+| **1** | `ALQUIBER-AGREGAR-ARCHIVOS-VN-MASIVO` | **Procesar documentos VN**: procesa los documentos *Pendientes* de vehículos nuevos y deja cada uno en *Completado* o *Con Error*. | Desatendido |
+| **2** | `ACTUALIZAR ESTACIONES ITV EN INFORME` | Rellena la **Estación definitiva** de los Informes ITV. | Desatendido |
+
+> ℹ️ El paso 2 se ejecuta **siempre**, tanto si el paso 1 termina bien como si falla.
+
+📘 **Documentación del RPA 2:** [RPA ACTUALIZAR ITV INFORME](https://github.com/Arquetix-Consulting/Alquiber/wiki/RPA-ACTUALIZAR-ITV-INFORME)

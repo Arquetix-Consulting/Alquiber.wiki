@@ -10,13 +10,13 @@
 
 ## 1. Vista Gestión de documentos
 
-![Vista Gestión de documentos activo](https://github.com/mpereziberia/Alquiber/raw/main/gestion-documentos/imagenes/vista-gestion-documentos.png)
+<img width="1676" height="911" alt="vista-gestion-documentos" src="https://github.com/user-attachments/assets/a4fcf92d-6db8-46db-9ccb-fffebc95a0de" />
 
 En esta vista se cargan **todos los documentos** de los vehículos. Por cada documento se ve, entre otros datos, la matrícula, el VIN, el tipo de documento, el **Estado de registro** (*Pendiente*, *Completado*, *Con Error*) y la columna **Información**, con el resultado del proceso.
 
 ## 2. Tipos de documento
 
-![Tipos de documento](https://github.com/mpereziberia/Alquiber/raw/main/gestion-documentos/imagenes/tipos-documento.png)
+<img width="477" height="565" alt="tipos-documento" src="https://github.com/user-attachments/assets/f5025d79-06da-430b-9fc4-c8c35a93ea8c" />
 
 Se cargan todos los tipos de documento, entre ellos:
 
@@ -37,7 +37,7 @@ Se cargan todos los tipos de documento, entre ellos:
 
 Cuando un documento no se procesa bien, queda con **Estado de registro = Con Error** y el motivo aparece en **Información**. Por ejemplo:
 
-![Error: un control de la página no ha sido cargado](https://github.com/mpereziberia/Alquiber/raw/main/gestion-documentos/imagenes/error-control-pagina.png)
+<img width="1433" height="310" alt="error-control-pagina" src="https://github.com/user-attachments/assets/a843fa59-1c68-4627-9110-467574076e1e" />
 
 > `ERROR: UN CONTROL DE LA PAGINA NO HA SIDO CARGADO - FAVOR REENVIAR`
 
@@ -50,7 +50,7 @@ Este error significa que la página no terminó de cargar mientras el robot proc
 3. Cambiar el **Estado de registro** de esos documentos a **Pendiente** y guardar.
 4. Ir a Power Automate y ejecutar el flujo **PROCESAR DOCUMENTOS PENDIENTES VN -MASIVO** (botón ▷ *Ejecutar*).
 
-   ![Flujo PROCESAR DOCUMENTOS PENDIENTES -MASIVO](https://github.com/mpereziberia/Alquiber/raw/main/gestion-documentos/imagenes/flujo-procesar-pendientes.png)
+   <img width="1295" height="69" alt="flujo-procesar-pendientes" src="https://github.com/user-attachments/assets/5705641b-ec29-4a62-8069-28854f9c8ecb" />
 
 5. Al terminar, comprobar en la vista que los documentos han pasado a **Completado**. Si vuelven a quedar **Con Error**, revisar el mensaje de la columna **Información**.
 

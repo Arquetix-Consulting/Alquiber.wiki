@@ -4,7 +4,7 @@
 >
 > **Acceso:** [ITV - Albaranes](https://alquiber.crm4.dynamics.com/main.aspx?appid=c14f90c6-69d8-f111-84ea-002248a422bc&pagetype=entitylist&etn=arqt_gestiondedocumentos&viewid=8e196815-92d0-f111-a05d-7c1e5235da71&viewType=1039)
 >
-> **Robot (RPA):** `ALQUIBER-GENERACION ALBARAN`
+> **Automatización (RPA):** `ALQUIBER-GENERACION ALBARAN`
 >
 > **Dónde se crea el albarán:** OpenERP
 >
@@ -20,8 +20,8 @@ Es la **última parte** de un proceso más grande:
 
 ```mermaid
 flowchart LR
-    A["📄 1. Carga de documentos<br/>Se sube el Informe ITV"] --> B["🤖 2. Robot de documentos<br/>Lee el informe"]
-    B --> C["📍 3. Robot de estaciones<br/>Asigna la estación ITV"]
+    A["📄 1. Carga de documentos<br/>Se sube el Informe ITV"] --> B["🤖 2. Automatización de documentos<br/>Lee el informe"]
+    B --> C["📍 3. Automatización de estaciones<br/>Asigna la estación ITV"]
     C --> D["👀 4. Revisión<br/>El usuario comprueba la estación"]
     D --> E["🧾 5. Generación de albaranes<br/>(esta página)"]
     E --> F["💶 6. Facturación"]
@@ -35,8 +35,8 @@ Un Informe ITV solo genera albarán si cumple **todo** esto:
 
 | ✔ | Condición | ¿Quién lo hace? |
 |:---:|---|---|
-| 1 | El informe ya está **procesado** en Gestión de documentos | Robot de documentos |
-| 2 | Tiene la **Estación Definitiva** rellena | Robot de estaciones |
+| 1 | El informe ya está **procesado** en Gestión de documentos | Automatización de documentos |
+| 2 | Tiene la **Estación Definitiva** rellena | Automatización de estaciones |
 | 3 | **¿Generar Albarán?** = *Sí* | Usuario / sistema |
 | 4 | **Estado** = *Pendiente* | Usuario / sistema |
 
@@ -65,7 +65,7 @@ En esta pantalla se ven todos los Informes ITV que van a generar albarán y cóm
 
 **Es un proceso delicado:** lo que se genera aquí acaba en **facturación**.
 
-Antes de que se ejecute el robot, revisa siempre:
+Antes de que se ejecute la automatización, revisa siempre:
 
 1. Compara la columna **Estación** (lo que pone el informe) con la **Estación Definitiva** (la que se va a usar).
 2. Comprueba que sean **la misma estación**.
@@ -79,11 +79,11 @@ Antes de que se ejecute el robot, revisa siempre:
 |---|---|
 | **Frecuencia** | Dos veces al día. **Por ahora, solo a las 13:00 h** |
 | **Qué procesa** | Todos los informes en **Pendiente** con **¿Generar Albarán? = Sí** |
-| **Cómo** | Power Automate lanza el robot **una vez por cada informe** |
+| **Cómo** | Power Automate lanza la automatización **una vez por cada informe** |
 
 ---
 
-## 6. ¿Qué hace el robot? (paso a paso)
+## 6. ¿Qué hace la automatización? (paso a paso)
 
 ```mermaid
 flowchart TD
@@ -110,7 +110,7 @@ Cierra cualquier navegador Chrome que haya quedado abierto de otra ejecución, p
 
 ### 2️⃣ Carga la configuración
 - Elige el entorno: **Producción** (`erp.alquiber.com.es`) o **Pruebas** (`erp02.alquiber.com.es`). Ahora está en **Producción**.
-- Obtiene la **contraseña de OpenERP** de forma segura desde **Azure Key Vault**. Si no la consigue, el robot se detiene.
+- Obtiene la **contraseña de OpenERP** de forma segura desde **Azure Key Vault**. Si no la consigue, la automatización se detiene.
 
 ### 3️⃣ Entra en OpenERP
 1. Abre Chrome sin caché ni cookies.
@@ -124,7 +124,7 @@ Después comprueba dos cosas:
 
 | Comprobación | Si falla… |
 |---|---|
-| **¿Ya existe esta ITV?** (misma matrícula, fecha, resultado y estación) | `ERROR: Albarán ya existe…` → **Es normal**: el robot evita crear albaranes duplicados. |
+| **¿Ya existe esta ITV?** (misma matrícula, fecha, resultado y estación) | `ERROR: Albarán ya existe…` → **Es normal**: la automatización evita crear albaranes duplicados. |
 | **¿Está el vehículo en OpenERP?** (en *Gestión ITV* o en *Gestión ITV Realizadas*) | `ERROR: NO Existen registros en Gestion ITV Realizada` → hay que revisar el vehículo en OpenERP. |
 
 > Si el informe no trae fecha de próxima inspección, la coge de la ficha del vehículo en OpenERP.
@@ -134,7 +134,7 @@ Va a **Gestión I.T.V.** (o a **Gestión I.T.V. Realizadas** si no está en la p
 
 ### 6️⃣ Rellena el formulario «Generar ITV»
 
-| Campo en OpenERP | Qué pone el robot |
+| Campo en OpenERP | Qué pone la automatización |
 |---|---|
 | Tipo de ITV | El tipo de inspección del informe |
 | Fecha ITV | La fecha de inspección |
@@ -176,9 +176,9 @@ Antes de guardar, comprueba que estén todos los datos obligatorios: fechas, est
 
 ## 8. Anexo técnico
 
-> Esta parte es para el equipo técnico que mantiene el robot.
+> Esta parte es para el equipo técnico que mantiene la automatización.
 
-### Partes del robot
+### Partes de la automatización
 
 | Parte (subflujo) | Qué hace |
 |---|---|
@@ -210,8 +210,8 @@ Antes de guardar, comprueba que estén todos los datos obligatorios: fechas, est
 
 | Punto | Riesgo | Propuesta |
 |---|---|---|
-| Cuando OpenERP muestra un aviso al guardar, el robot lo marca como **Completado** aunque no haya guardado | Albarán no creado pero marcado como hecho | Corregir la comprobación de «BLOQUEO» en CrearAlbaran |
+| Cuando OpenERP muestra un aviso al guardar, la automatización lo marca como **Completado** aunque no haya guardado | Albarán no creado pero marcado como hecho | Corregir la comprobación de «BLOQUEO» en CrearAlbaran |
 | La estación se elige por **«contiene»** en el desplegable | Podría elegir una estación parecida | Buscar la coincidencia exacta |
 | El login no comprueba que haya entrado bien | Un fallo de acceso aparece como «control no cargado» | Comprobar un elemento de la pantalla tras entrar |
 | Si no encuentra el informe por GUID, sigue adelante | Ejecución con datos vacíos | Marcarlo como error y terminar |
-| La contraseña de acceso al servidor (`Pass`) está escrita en el robot | Seguridad | Moverla al Key Vault |
+| La contraseña de acceso al servidor (`Pass`) está escrita en la automatización | Seguridad | Moverla al Key Vault |

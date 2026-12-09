@@ -43,8 +43,9 @@ Un Informe ITV solo genera albarán si cumple **todo** esto:
 ---
 
 ## 3. La pantalla: ITV - Albaranes
+<img width="1644" height="898" alt="albaranes-vista-itv-albaranes" src="https://github.com/user-attachments/assets/6aa8d2ad-29af-46df-90fb-b03da21f8c3a" />
 
-📷 ARRASTRA AQUÍ: albaranes-vista-itv-albaranes.png
+
 
 En esta pantalla se ven todos los Informes ITV que van a generar albarán y cómo ha terminado cada uno.
 
@@ -62,6 +63,8 @@ En esta pantalla se ven todos los Informes ITV que van a generar albarán y cóm
 ## 4. ⚠️ Antes de nada: revisar las estaciones
 
 📷 ARRASTRA AQUÍ: albaranes-estacion-definitiva.png
+<img width="892" height="748" alt="albaranes-estacion-definitiva" src="https://github.com/user-attachments/assets/94829b74-32a7-4308-b445-80962a2f4415" />
+
 
 **Es un proceso delicado:** lo que se genera aquí acaba en **facturación**.
 
